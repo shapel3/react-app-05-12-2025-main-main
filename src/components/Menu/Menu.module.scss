@@ -1,0 +1,22 @@
+@use '/src/common/styles/colors' as *;
+
+.menu{
+    ul{
+        list-style: none;
+        li{
+            display: inline-block ;
+            a{
+                display: block;
+                padding: 15px 10px;
+                margin: 0 5px ;
+                color: inherit;
+                background-color: $colorBG ;
+                text-decoration: none;
+                &:hover{
+                   background-color: $colorBGHover;
+                }
+            }
+        }
+
+    }
+}
