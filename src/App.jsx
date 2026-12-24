@@ -4,6 +4,7 @@ import AboutPage from "./pages/AboutPage";
 import ContactsPge from "./pages/ContactsPge";
 import NotFoundPage from "./pages/NotFoundPage";
 import Header from "./components/Header/Header";
+import LoginPage from "./pages/LoginPage";
 
 
 function App() {
@@ -12,10 +13,11 @@ function App() {
     <BrowserRouter>
     <Header/>
 
-    <Routes>
+    <Routes> 
       <Route path='/' element={<HomePages />}/>
       <Route path='/about' element={<AboutPage />} />
       <Route path='/contacts' element={<ContactsPge />} />
+      <Route path='/sign-in' element={<LoginPage/>} />
 
 
        <Route path='*' element={<NotFoundPage />} />
