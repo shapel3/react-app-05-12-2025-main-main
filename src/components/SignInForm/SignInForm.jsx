@@ -1,9 +1,9 @@
 import { Formik, Form, Field, ErrorMessage } from "formik";
 import * as Yup from "yup";
-import styles from "./SignInForm.scss";
+import styles from "./SignInForm.module.scss";
 
 const signInSchema = Yup.object({
-  email: Yup.string().trim().email().required(),
+  email: Yup.string().trim().email('enter correct email,please').required('re'),
   password: Yup.string().min(6).max(16).required()
 });
 
@@ -19,27 +19,32 @@ const SignInForm = () => {
       onSubmit={onSubmit}
       validationSchema={signInSchema}
     >
-      {() => (
-        <Form className={styles.loginForm}>
-          <label>
-            <span>email: </span>
-            <Field type="email" name="email" />
-            <ErrorMessage name="email" />
-          </label>
+      {(formikProps) => {
+  console.log(formikProps.isValid);
+  console.log(formikProps.isValiding);
 
-          <label>
-            <span>password: </span>
-            <Field type="password" name="password" />
-            <ErrorMessage name="password" />
-          </label>
+  return (
+    <Form className={styles.loginForm}>
+      <label>
+        <span>email: </span>
+        <Field type="email" name="email" />
+        <ErrorMessage name="email" />
+      </label>
 
-          <input
-            type="submit"
-            value="sign in"
-            className={styles.submitButton}
-          />
-        </Form>
-      )}
+      <label>
+        <span>password: </span>
+        <Field type="password" name="password" />
+        <ErrorMessage name="password" />
+      </label>
+
+      <input
+        type="submit"
+        value="sign in"
+        className={styles.submitButton} disabled={formikProps.isValid}
+      />
+    </Form>
+  );
+}}
     </Formik>
   );
 };
